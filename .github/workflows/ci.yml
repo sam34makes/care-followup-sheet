@@ -7,14 +7,14 @@ permissions:
 
 jobs:
   worksheet:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: |
           python3 -m http.server 8794 --bind 127.0.0.1 --directory docs &
           server=$!
@@ -24,3 +24,4 @@ jobs:
             sleep 1
           done
           npm test
+        shell: bash

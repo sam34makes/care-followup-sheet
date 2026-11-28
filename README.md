@@ -3,14 +3,15 @@
 A private, printable worksheet for patients and caregivers keeping track of
 tests, referrals, and appointments after a visit.
 
-[Open Follow-up Sheet](https://sam34makes.github.io/care-followup-sheet/) ·
-[Open the blank printable version](https://sam34makes.github.io/care-followup-sheet/blank.html) ·
+[Download the offline worksheet](https://github.com/sam34makes/care-followup-sheet/archive/refs/heads/main.zip) ·
+[Print the blank PDF](downloads/follow-up-sheet.pdf) ·
 [Read the research](RESEARCH.md)
 
-1. Add an item and record what you're waiting for, who to contact, and the
+1. Unzip the download and open **docs/index.html** in a browser.
+2. Add an item and record what you're waiting for, who to contact, and the
    timeframe the care team gave you.
-2. Write the next step you discussed or a question you still need to ask.
-3. Select **Print or save as PDF** and keep the copy somewhere private.
+3. Write the next step you discussed or a question you still need to ask.
+4. Select **Print or save as PDF** and keep the copy somewhere private.
 
 The worksheet supports conversations with a care team. Use the team's
 instructions for medical decisions and urgent concerns. A confirmed plan
@@ -22,12 +23,11 @@ whether care occurred.
 The static app has no server-side form, accounts, analytics, or third-party
 scripts. It processes notes in the page, without application storage or a
 network submission. Refreshing, closing, or leaving the page discards notes.
-GitHub Pages serves the code when you use the hosted version. Printed sheets
-and saved PDFs remain under your control, and your browser, print service,
-or extensions may have their own behavior.
+Printed sheets and saved PDFs remain under your control, and your browser,
+print service, or extensions may have their own behavior.
 
-To run from a downloaded or cloned repository, serve only the site directory
-on your own computer and open http://127.0.0.1:8794:
+To preview changes over HTTP, serve only the site directory on your own
+computer and open http://127.0.0.1:8794:
 
 ~~~sh
 python3 -m http.server 8794 --bind 127.0.0.1 --directory docs
