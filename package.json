@@ -1,0 +1,13 @@
+{
+  "name": "care-followup-sheet",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --check docs/app.js && node --test tests/browser.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0",
+    "playwright": "1.65.0"
+  }
+}

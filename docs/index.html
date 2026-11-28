@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="img-src data:; default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="A private, printable worksheet for following up on tests, referrals, and appointments.">
+  <link rel="icon" href="data:,">
+  <title>Follow-up Sheet · Your next steps, in one place</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="screen">
+    <a class="skip" href="#workspace">Skip to the worksheet</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./" aria-label="Follow-up Sheet home"><span class="mark" aria-hidden="true"></span>Follow-up Sheet</a>
+        <nav aria-label="Page links"><a href="#how-to">How to use it</a><a href="#privacy">Privacy</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">For patients and caregivers</p>
+          <h1 id="title">Know what<br> happens next.</h1>
+          <p>Keep track of tests, referrals, and appointments you’re waiting on. Write down who will follow up, when to expect an update, and what the care team said to do next.</p>
+          <a class="button primary hero-button" href="#workspace">Start my sheet <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="sample-area">
+          <div class="sample-paper">
+            <div class="sample-top"><span>Example entry</span><span class="sample-tab">Referral</span></div>
+            <p class="sample-title">Specialist appointment</p>
+            <dl class="sample-details">
+              <div><dt>Who</dt><dd>Referral office</dd></div>
+              <div><dt>When</dt><dd>By Friday, per the office</dd></div>
+              <div><dt>Next</dt><dd>Message the office if there’s no update.</dd></div>
+            </dl>
+            <p class="sample-note">Fictional example</p>
+          </div>
+        </div>
+      </section>
+      <div class="workspace-band">
+        <div class="wrap workspace" id="workspace" tabindex="-1">
+          <section class="editor" aria-labelledby="sheet-title">
+            <div class="editor-head">
+              <div>
+                <h2 id="sheet-title">My follow-up sheet</h2>
+                <p>Fill in what you know. Print or save a copy before closing or refreshing.</p>
+              </div>
+              <button type="button" id="print" class="button primary" hidden>Print or save as PDF</button>
+            </div>
+            <noscript><p class="noscript">Use the <a href="./blank.html">printable blank sheet</a> to write your notes by hand.</p></noscript>
+            <div id="entries"></div>
+            <div class="editor-actions" id="actions" hidden>
+              <button type="button" id="add" class="button secondary"><span aria-hidden="true">+</span> Add an item</button>
+              <button type="button" id="clear" class="button quiet" disabled>Clear notes</button>
+            </div>
+            <p id="announce" class="visually-hidden" role="status"></p>
+          </section>
+          <aside class="guide" aria-labelledby="how-to">
+            <h2 id="how-to">Ask the care team</h2>
+            <ol class="questions">
+              <li>Who should I expect to hear from?</li>
+              <li>When and how will I get an update?</li>
+              <li>Who do I contact if I don’t hear back?</li>
+            </ol>
+            <p class="care-note">Use the care team’s instructions for medical decisions and urgent concerns. Marking a plan as confirmed records a conversation.</p>
+            <div class="privacy" id="privacy">
+              <h2>Notes stay on this page</h2>
+              <p>The sheet doesn’t send or save what you type. Print or save as PDF before closing the page. Keep printed and saved copies somewhere private.</p>
+              <a href="./blank.html" target="_blank" rel="noopener noreferrer">Open a blank sheet (new tab)</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap site-footer">
+      <span>Follow-up Sheet</span>
+      <a href="https://github.com/sam34makes/care-followup-sheet" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      <a href="https://github.com/sam34makes/care-followup-sheet/blob/main/RESEARCH.md" target="_blank" rel="noopener noreferrer">Research and design choices</a>
+    </footer>
+  </div>
+
+  <template id="entry-template">
+    <fieldset class="entry">
+      <legend></legend>
+      <label class="field wide"><span>What are you following up on?</span>
+        <input type="text" data-key="topic" autocomplete="off" maxlength="100" placeholder="For example, a referral appointment">
+      </label>
+      <div class="field-pair">
+        <label class="field"><span>Who to contact</span>
+          <input type="text" data-key="contact" autocomplete="off" maxlength="120" placeholder="Office or care team">
+        </label>
+        <label class="field"><span>When to expect an update</span>
+          <input type="text" data-key="timing" autocomplete="off" maxlength="120" placeholder="Date or timeframe you were given">
+        </label>
+      </div>
+      <label class="field wide"><span>Next step or question</span>
+        <textarea data-key="next" autocomplete="off" rows="3" maxlength="400" placeholder="What did the care team say to do next?"></textarea>
+      </label>
+      <div class="entry-actions">
+        <label class="check"><input type="checkbox" data-key="confirmed" autocomplete="off"> Care team confirmed the plan</label>
+        <button class="button quiet remove" type="button">Remove item</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <section class="print-sheet" aria-label="Printable follow-up sheet">
+    <h1>My follow-up sheet</h1>
+    <p>Bring this sheet to your next conversation. Follow your care team’s instructions for medical decisions and urgent concerns.</p>
+    <div id="printed-entries"></div>
+  </section>
+  <template id="print-template">
+    <article class="print-entry">
+      <h2></h2>
+      <dl>
+        <div><dt>What I’m following up on</dt><dd data-copy="topic"></dd></div>
+        <div><dt>Who to contact</dt><dd data-copy="contact"></dd></div>
+        <div><dt>When to expect an update</dt><dd data-copy="timing"></dd></div>
+        <div><dt>Next step or question</dt><dd data-copy="next"></dd></div>
+      </dl>
+      <p data-copy="confirmed"></p>
+    </article>
+  </template>
+</body>
+</html>
