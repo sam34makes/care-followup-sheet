@@ -89,6 +89,55 @@ test('printing reproduces user text literally and omits blank items', async () =
   });
 });
 
+test('a long pasted instruction is kept and printed to its last word', async () => {
+  await withPage({}, async (page) => {
+    await page.goto(base.href);
+    const long = 'Ask about the fictional scan. '.repeat(200) + 'If no call by Friday, phone the office.';
+    for (const label of ['What are you following up on?', 'Who to contact', 'When to expect an update',
+      'Next step or question']) {
+      const field = page.getByLabel(label);
+      await field.focus();
+      await page.keyboard.insertText(long);
+      assert.equal(await field.inputValue(), long);
+    }
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    for (const key of ['topic', 'contact', 'timing', 'next']) {
+      assert.equal(await page.locator('[data-copy="' + key + '"]').textContent(), long);
+    }
+  });
+});
+
+test('leaving the page asks first, but only when there are notes', async () => {
+  await withPage({}, async (page) => {
+    const dialogs = [];
+    page.on('dialog', (dialog) => { dialogs.push(dialog.type()); return dialog.dismiss(); });
+    await page.goto(base.href);
+    const topic = page.getByLabel('What are you following up on?');
+    await topic.fill('Fictional referral');
+    await page.getByRole('link', { name: 'Follow-up Sheet home' }).click();
+    await page.waitForTimeout(300);
+    assert.deepEqual(dialogs, ['beforeunload']);
+    assert.equal(await topic.inputValue(), 'Fictional referral');
+    await topic.fill('');
+    await page.reload();
+    assert.deepEqual(dialogs, ['beforeunload']);
+  });
+});
+
+test('right-to-left notes keep their word order on screen and in print', async () => {
+  await withPage({}, async (page) => {
+    await page.goto(base.href);
+    const timing = page.getByLabel('When to expect an update');
+    const direction = element => getComputedStyle(element).direction;
+    await timing.fill('10 تا 14 روز');
+    assert.equal(await timing.evaluate(direction), 'rtl');
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await page.locator('[data-copy="timing"]').evaluate(direction), 'rtl');
+    await timing.fill('10 to 14 days');
+    assert.equal(await timing.evaluate(direction), 'ltr');
+  });
+});
+
 test('notes cause no network requests and are discarded by clear and refresh', async () => {
   await withPage({}, async (page) => {
     const requests = [];

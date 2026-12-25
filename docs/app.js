@@ -99,6 +99,9 @@ printButton.addEventListener('click', () => {
 });
 window.addEventListener('beforeprint', buildPrintSheet);
 window.addEventListener('afterprint', () => printed.replaceChildren());
+window.addEventListener('beforeunload', (event) => {
+  if (readEntries().length) event.preventDefault();
+});
 window.addEventListener('pagehide', () => {
   entries.replaceChildren();
   printed.replaceChildren();
