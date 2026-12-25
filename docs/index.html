@@ -87,18 +87,18 @@
     <fieldset class="entry">
       <legend></legend>
       <label class="field wide"><span>What are you following up on?</span>
-        <input type="text" data-key="topic" autocomplete="off" maxlength="100" placeholder="For example, a referral appointment">
+        <input type="text" data-key="topic" autocomplete="off" dir="auto" placeholder="For example, a referral appointment">
       </label>
       <div class="field-pair">
         <label class="field"><span>Who to contact</span>
-          <input type="text" data-key="contact" autocomplete="off" maxlength="120" placeholder="Office or care team">
+          <input type="text" data-key="contact" autocomplete="off" dir="auto" placeholder="Office or care team">
         </label>
         <label class="field"><span>When to expect an update</span>
-          <input type="text" data-key="timing" autocomplete="off" maxlength="120" placeholder="Date or timeframe you were given">
+          <input type="text" data-key="timing" autocomplete="off" dir="auto" placeholder="Date or timeframe you were given">
         </label>
       </div>
       <label class="field wide"><span>Next step or question</span>
-        <textarea data-key="next" autocomplete="off" rows="3" maxlength="400" placeholder="What did the care team say to do next?"></textarea>
+        <textarea data-key="next" autocomplete="off" rows="3" dir="auto" placeholder="What did the care team say to do next?"></textarea>
       </label>
       <div class="entry-actions">
         <label class="check"><input type="checkbox" data-key="confirmed" autocomplete="off"> Care team confirmed the plan</label>
@@ -116,10 +116,10 @@
     <article class="print-entry">
       <h2></h2>
       <dl>
-        <div><dt>What I’m following up on</dt><dd data-copy="topic"></dd></div>
-        <div><dt>Who to contact</dt><dd data-copy="contact"></dd></div>
-        <div><dt>When to expect an update</dt><dd data-copy="timing"></dd></div>
-        <div><dt>Next step or question</dt><dd data-copy="next"></dd></div>
+        <div><dt>What I’m following up on</dt><dd dir="auto" data-copy="topic"></dd></div>
+        <div><dt>Who to contact</dt><dd dir="auto" data-copy="contact"></dd></div>
+        <div><dt>When to expect an update</dt><dd dir="auto" data-copy="timing"></dd></div>
+        <div><dt>Next step or question</dt><dd dir="auto" data-copy="next"></dd></div>
       </dl>
       <p data-copy="confirmed"></p>
     </article>
